@@ -1,0 +1,65 @@
+var buildEtch = function(sz) {
+    $('.container').empty();
+    var boxSize = $('.container').height() / sz;
+    
+
+
+        for (var i = 0; i < sz*sz; i++) {
+            var row = $('<div>').addClass('row').css({
+                'width': boxSize,
+                'height': boxSize
+            });
+            $('.container').append(row);
+        }
+};
+
+$(document).ready(function() {
+    var size = 50;
+    var currentColor = 'black';
+
+    buildEtch(size);
+
+    $('#resChange').click(function() {
+        var haveSize = false;
+        while (haveSize === false) {
+            var oldSize = size;
+            size = prompt("Please enter a grid size from 1-128");
+            if (size > 0 && size <= 128) {
+                haveSize = true;
+            } else if (size === null) {
+                size = oldSize;
+                haveSize = true;
+            } else {
+                alert("The number you entered is outside the range!");
+            }   
+        }
+        buildEtch(size);
+    });
+
+    $('.container').on('mouseover', '.row', function() {
+        if (currentColor === 'random') {
+            $(this).css('background-color', getRandomColor());
+        } else {
+            $(this).css('background-color', currentColor);
+        }
+    });
+
+    var colors = ['black', 'red', 'blue', 'yellow', 'random'];
+    colors.forEach(function(color) {
+        var button = $('<button>').text(color.charAt(0).toUpperCase() + color.slice(1))
+            .css('background-color', color === 'random' ? 'white' : color)
+            .click(function() {
+                currentColor = color;
+            });
+        $('.buttons').append(button);
+    });
+});
+
+function getRandomColor() {
+    var letters = '0123456789ABCDEF';
+    var color = '#';
+    for (var i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+    }
+    return color;
+}

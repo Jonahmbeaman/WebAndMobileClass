@@ -1,0 +1,56 @@
+/* **** CSS Feature submission **** */
+body {
+    background: whitesmoke;
+    font-family: Arial, sans-serif;
+}
+
+/* **** CSS Feature submission **** */
+
+#main-button {
+    font-size: 24px;
+    padding: 15px 30px;
+    transition: all 0.3s ease;
+    box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.6),
+    inset -2px -2px 3px rgba(0, 0, 0, 0.6);
+}
+
+#main-button:hover {
+    transform:s scale(1.1);
+}
+
+/* **** CSS Feature submission **** */
+#button-text {
+    font-size: 16px;
+    margin-top: 10px;
+    font-weight: bold;
+    transition: all 0.5s ease;
+}
+
+/* **** CSS Feature submission **** */
+#upgrades button, #reset-game {
+    margin: 5px;
+    transition: background-color 0.3s ease;
+}
+
+#upgrades button:hover, #reset-game:hover {
+    background-color: #5d92a3;
+    text-shadow: 1px 1px 1px #000;
+    color: white;
+}
+
+#trophy-container {
+    margin-top: 10px;
+}
+
+@keyframes shake-and-resize {
+    0% { transform:  rotate(0deg) scale(1); }
+    25% { transform:  rotate(-5deg) scale(1.1); }
+    50% { transform:  rotate(5deg) scale(1.2); }
+    75% { transform:  rotate(-5deg) scale(1.1); }
+    100% { transform:  rotate(0deg) scale(1); }
+  }
+  
+  #main-button.shake {
+    animation: shake-and-resize 0.05s ease-in-out;
+  }

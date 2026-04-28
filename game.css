@@ -1,0 +1,135 @@
+// **** JavaScript Feature submission ****
+let cruelty = 0;
+let clicks = 0;
+let multiplier = 1;
+let clickPower = 1;
+let upgradeCost = 10;
+let resets = 0;
+let gameOver = false;
+
+const button = document.getElementById('main-button');
+const buttonText = document.getElementById('button-text');
+const crueltyDisplay = document.getElementById('cruelty');
+const clicksDisplay = document.getElementById('clicks');
+const multiplierDisplay = document.getElementById('multiplier');
+const upgradeButton = document.getElementById('upgrade-clicks');
+const resetButton = document.getElementById('reset-game');
+const trophyContainer = document.getElementById('trophy-container');
+
+
+// **** JavaScript Feature submission ****
+button.addEventListener('click', () => {
+    if (gameOver) {
+        button.style.display = 'none';
+        buttonText.textContent = "Well, you killed him. Are you happy? You cruel, cruel person.";
+        return;
+    }
+    
+    cruelty += clickPower * multiplier;
+    clicks += clickPower * multiplier;
+    triggerShakeAnimation();
+    updateDisplay();
+    updateButtonState();
+});
+
+// **** JavaScript Feature submission ****
+upgradeButton.addEventListener('click', () => {
+    if (cruelty >= upgradeCost) {
+        cruelty -= upgradeCost;
+        clickPower++;
+        upgradeCost = Math.floor(upgradeCost * 1.5);
+        upgradeButton.textContent = `(${clickPower}) Upgrade Clicks (Cost: ${upgradeCost})`;
+        updateDisplay();
+    }
+});
+
+// **** JavaScript Feature submission ****
+resetButton.addEventListener('click', () => {
+    resets++;
+    multiplier = 1 + 0.1 * Math.pow(1.5, resets);
+    cruelty = 0;
+    clicks = 0;
+    clickPower = 1;
+    upgradeCost = 10;
+    upgradeButton.textContent = `${clickPower}) Upgrade Clicks (Cost: ${upgradeCost})`;
+    updateDisplay();
+    updateButtonState();
+    addTrophy();
+});
+
+function updateDisplay() {
+    crueltyDisplay.textContent = Math.floor(cruelty);
+    clicksDisplay.textContent = Math.floor(clicks);
+    multiplierDisplay.textContent = multiplier.toFixed(1);
+    
+    if (cruelty >= 20000) {
+        crueltyAchievment()
+    }
+
+    if (clicks >= 1000 * Math.pow(2, resets)) {
+        resetButton.style.display = 'inline-block';
+    } else {
+        resetButton.style.display = 'none';
+    }
+    if (resets >= 10) {
+        showWinnerScreen();
+    }
+}
+
+// **** jQuery substitute for JavaScript Feature submission ****
+function updateButtonState() {
+    const states = [
+        { threshold: 10, text: "Ouch! Please stop!", style: { color: 'red', fontSize: '14px' } },
+        { threshold: 100, text: "That really hurts!", style: { color: 'darkred', fontSize: '16px', fontWeight: 'bold' } },
+        { threshold: 1000, text: "I'm begging you!", style: { color: 'purple', fontSize: '18px', fontStyle: 'italic' } },
+        { threshold: 10000, text: "MAKE IT STOP!", style: { color: 'black', fontSize: '20px', textDecoration: 'underline' } },
+        { threshold: 15000, text: "what did I ever do to you?", style: { color: 'red', fontSize: '14px' } },
+        { threshold: 20000, text: "what kind of soulles creature are you", style: { color: 'darkred', fontSize: '16px', fontWeight: 'bold' } },
+        { threshold: 30000, text: "Even if you don't think im real, why do you choose to continue hurting me? Isn't this text enough to convince you to stop?", style: { color: 'purple', fontSize: '18px', fontStyle: 'italic' } },
+        { threshold: 100000, text: "kill me already.", style: { color: 'black', fontSize: '20px', textDecoration: 'underline' } }
+    ];
+    
+    for (let i = states.length - 1; i >= 0; i--) {
+        if (clicks >= states[i].threshold) {
+            $('#button-text').text(states[i].text).css(states[i].style);
+            break;
+        }
+    }
+}
+
+// **** jQuery substitute for Bootstrap Feature submission ****
+function showWinnerScreen() {
+    $('#winner-screen').modal('show');
+    gameOver = true;
+}
+
+function addTrophy() {
+    const trophy = document.createElement('span');
+    trophy.textContent = '🏆';
+    trophy.style.fontSize = '24px';
+    trophy.style.marginRight = '5px';
+    trophyContainer.appendChild(trophy);
+}
+
+function addEvilTrophy() {
+    const trophy = document.createElement('span');
+    trophy.textContent = '😈';
+    trophy.style.fontSize = '24px';
+    trophy.style.marginRight = '5px';
+    trophyContainer.appendChild(trophy);
+}
+
+function triggerShakeAnimation() {
+    button.classList.add('shake');
+    setTimeout(() => {
+      button.classList.remove('shake');
+    }, 50);
+  }
+  
+    function crueltyAchievment() {
+        $('#cruelty-screen').modal('show');
+        addEvilTrophy()
+    }
+
+updateDisplay();
+updateButtonState();
